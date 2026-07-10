@@ -18,6 +18,7 @@ Single source of truth for this project's context, decisions, and history. Read 
 - **Repo-local git identity**: `user.name`/`user.email` set at the repo level (not global) using the GitHub-provided noreply address (`133149637+mimonsanning@users.noreply.github.com`) instead of the account's real email, to avoid leaking a personal address in public commit history.
 - **Public repo**: created as public since it's a learning/starter project with no sensitive content.
 - **Branch-per-change workflow**: every change (including this file) goes through a feature/chore branch and a PR rather than direct commits to `main`, to build good habits early.
+- **Subagent collaboration model for non-trivial work**: for any task beyond a trivial one-line change, reason through it via five conceptual roles before/while acting — Architect (structure/patterns/scalability), Security (reviews every change for security implications, suggests hardening), Implementation (writes the code per the Architect's design), Reviewer/QA (critiques for bugs, security, maintainability, adherence to conventions), and Memory Keeper (keeps this file accurate and current). This is an internal reasoning discipline, not separate literal processes.
 
 ## Errors & Resolutions
 
@@ -42,5 +43,6 @@ Single source of truth for this project's context, decisions, and history. Read 
 ## Important Code Patterns & Conventions
 
 - One logical change per branch/PR; branch names use `type/short-description` (e.g. `docs/expand-readme`, `chore/add-memory-md`).
+- Non-trivial changes are worked through the Architect → Security → Implementation → Reviewer/QA → Memory Keeper subagent model described above before being considered done.
 - Commits authored with Claude Sonnet 5 include a `Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>` trailer.
 - No application code conventions yet — to be defined once real code is introduced.
